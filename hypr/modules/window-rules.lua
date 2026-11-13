@@ -93,3 +93,13 @@ hl.window_rule({
   center = true,
   size  = { 900, 600 },
 })
+
+-- Scrcpy
+hl.window_rule({
+  name  = "Scrcpy",
+  match = { class = ".scrcpy-wrapped" },
+  float = true,
+  center = true,
+  size  = { 461, 1000 },
+})
+

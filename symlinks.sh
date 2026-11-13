@@ -1,28 +1,13 @@
-#!/bash/bin
+#!/usr/bin/env bash
 
-# --- ALACRITTY ---
-ln -s ~/Git/dotfiles/alacritty ~/.config/alacritty
-
-# --- BASHRC ---
-ln -s ~/Git/dotfiles/.bashrc ~/.bashrc
-
-# --- DUNST ---
-ln -s ~/Git/dotfiles/dunst ~/.config/dunst
+# --- NIXOS ---
+sudo ln -sf ~/Git/dotfiles/nixos/configuration.nix /etc/nixos/configuration.nix
 
 # --- HYPRLAND ---
 ln -s ~/Git/dotfiles/hypr ~/.config/hypr
 
-# --- MICRO ---
-ln -s ~/Git/dotfiles/micro ~/.config/micro
-
 # --- NEOVIM ---
 ln -s ~/Git/dotfiles/nvim ~/.config/nvim
-
-# --- NIXOS ---
-sudo ln -s ~/Git/dotfiles/configuration.nix /etc/nixos/configuration.nix
-
-# --- ROFI ---
-ln -s ~/Git/dotfiles/rofi ~/.config/rofi
 
 # --- SCRIPTS ---
 ln -s ~/Git/dotfiles/Scripts ~/Scripts

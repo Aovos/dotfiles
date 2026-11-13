@@ -28,6 +28,9 @@ hl.window_rule({ match = { class = "tenacity" }, workspace = "6 silent" })
 -- Workspace 7: Gaming
 hl.window_rule({ match = { class = "steam" }, workspace = "7 silent" })
 
+-- Workspace 8: Coding
+hl.window_rule({ match = { class = "jetbrains-idea" }, workspace = "8 silent" })
+
 -- Workspace 9: Notes
 hl.window_rule({ match = { class = "anki" }, workspace = "9 silent" })
 
