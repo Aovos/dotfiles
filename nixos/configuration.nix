@@ -1,11 +1,16 @@
 { config, pkgs, ... }:
 
+  let
+    home-manager = builtins.fetchTarball
+      "https://github.com/nix-community/home-manager/archive/release-26.05.tar.gz";
+  in
 {
   ####################################################################
   # Imports
   ####################################################################
   imports = [
     /etc/nixos/hardware-configuration.nix
+    (import "${home-manager}/nixos")
   ];
 
   ####################################################################
@@ -133,6 +138,15 @@
   };
 
   ####################################################################
+  # HomeManager
+  ####################################################################
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    users.soto = import ./home.nix;
+  };
+
+  ####################################################################
   # Desktop Environment & Session Manager (Hyprland + Greetd)
   ####################################################################
   programs.hyprland = {
@@ -248,6 +262,11 @@
   programs.appimage.binfmt = true;
 
   ####################################################################
+  # Docker
+  ####################################################################
+  virtualisation.docker.enable = true;
+
+  ####################################################################
   # Games
   ####################################################################
   programs.steam = {
@@ -269,6 +288,8 @@
     # 🧠 Produktivität & Wissen
     super-productivity
     anki
+    scrcpy
+    docker-compose
 
     # 🧾 Office & Dokumente
     libreoffice
@@ -280,6 +301,7 @@
     micro
     alacritty
     neovim
+    jetbrains.idea
 
     # Rofi fix: Run Micro inside Alacritty for .md files
     (pkgs.makeDesktopItem {
@@ -339,6 +361,8 @@
     rofimoji
     dunst
     libnotify
+    waybar
+    cava
 
     # 📁 Dateimanagement
     nemo
