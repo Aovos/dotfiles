@@ -263,6 +263,7 @@
     firefox
     thunderbird
     signal-desktop
+    discord
     teams-for-linux
 
     # 🧠 Produktivität & Wissen
