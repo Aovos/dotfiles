@@ -1,0 +1,19 @@
+{
+  imports = [
+    ./audio.nix
+    ./bluetooth.nix
+    ./boot.nix
+    ./drives.nix
+    ./environment.nix
+    ./firmware.nix
+    ./fonts.nix
+    ./home-manager.nix
+    ./keyboard.nix
+    ./language.nix
+    ./nix-settings.nix
+    ./power-management.nix
+    ./printing.nix
+    ./security.nix
+    ./time-zone.nix
+  ];
+}

@@ -1,0 +1,62 @@
+nixos/
+│
+├── configuration.nix
+│
+├── modules/
+│
+│   ├── system/
+│   │   ├── default.nix
+│   │   ├── audio.nix
+│   │   ├── bluetooth.nix
+│   │   ├── users.nix
+│   │   └── locale.nix
+│   │
+│   ├── network/
+│   │   ├── default.nix
+│   │   ├── networkmanager.nix
+│   │   ├── firewall.nix
+│   │   └── local-network.nix
+│   │
+│   ├── security/
+│   │   ├── default.nix
+│   │   └── security.nix
+│   │
+│   ├── storage/
+│   │   ├── default.nix
+│   │   └── storage.nix
+│   │
+│   ├── power/
+│   │   ├── default.nix
+│   │   └── power-management.nix
+│   │
+│   ├── desktop/
+│   │   ├── default.nix
+│   │   ├── greetd.nix
+│   │   ├── portals.nix
+│   │   ├── theme.nix
+│   │   ├── fonts.nix
+│   │   └── mime.nix
+│   │
+│   ├── virtualisation/
+│   │   ├── default.nix
+│   │   └── docker.nix
+│   │
+│   ├── gaming/
+│   │   ├── default.nix
+│   │   └── steam.nix
+│   │
+│   └── packages/
+│       ├── default.nix
+│       ├── communication.nix
+│       ├── office.nix
+│       ├── development.nix
+│       ├── multimedia.nix
+│       └── utilities.nix
+│
+└── home/
+    ├── editor/
+    ├── terminal/
+    ├── shell/
+    ├── launcher/
+    ├── notifications/
+    └── scripts/

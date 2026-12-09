@@ -1,13 +1,7 @@
 { config, pkgs, ... }:
-
 {
   imports = [
-    ./modules/bash.nix
-    ./modules/micro.nix
-    ./modules/alacritty.nix
-    ./modules/dunst.nix
-    ./modules/rofi.nix
-    ./modules/scripts.nix
+    ./modules/home-manager
   ];
 
   home.username = "soto";
