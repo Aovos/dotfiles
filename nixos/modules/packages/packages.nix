@@ -18,8 +18,7 @@
     super-productivity
     xournalpp
 
-    # 💻 Entwicklung, IDEs & Sprachserver
-    alacritty
+    # 💻 Entwicklung, IDEs & globale Sprachserver
     csharp-ls
     docker-compose
     dotnet-sdk_10
@@ -27,21 +26,8 @@
     jdk21
     jetbrains.idea
     marksman
-    micro
-    neovim
     prettier
     vscode-langservers-extracted
-
-    # Rofi-Fix: Micro in Alacritty für Markdown & Textdateien öffnen
-    (pkgs.makeDesktopItem {
-      name = "micro-terminal";
-      desktopName = "Micro Text Editor";
-      exec = "alacritty -e micro %F";
-      icon = "micro";
-      terminal = false;
-      mimeTypes = [ "text/markdown" "text/plain" ];
-      categories = [ "Utility" "TextEditor" ];
-    })
 
     # 🛠️ Terminal, CLI & Systemhelfer
     brightnessctl
@@ -56,19 +42,12 @@
     scrcpy
     wl-clipboard
 
-    # 🧊 Hyprland & Desktop-UI
-    cava
-    dunst
+    # 🧊 Hyprland & Desktop-Helfer
     grim
-    hypridle
-    hyprlock
-    hyprpaper
     libnotify
-    rofi
     rofimoji
     satty
     slurp
-    waybar
 
     # 📁 Dateimanagement
     file-roller
@@ -76,18 +55,13 @@
     nemo
 
     # 🎨 Themes & Styling
-    (colloid-gtk-theme.override {
-      tweaks = [ "black" ];
-      colorVariants = [ "dark" ];
-    })
     gtk-layer-shell
     gtk3
     nwg-look
-    papirus-icon-theme
 
     # 🖼️ Grafik & Design
-    feh
     gimp
+    imv
     inkscape
 
     # 🎵 Audio & Medien

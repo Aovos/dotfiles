@@ -27,11 +27,13 @@
       float = true;
     }
 
-    # Feh
+    # imv
     {
-      name = "float-feh";
-      "match:class" = "feh";
+      name = "float-imv";
+      "match:class" = "imv";
       float = true;
+      center = true;
+      size = "50% 50%";
     }
 
     # Evince

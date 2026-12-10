@@ -3,7 +3,15 @@
 {
   home.packages = with pkgs; [
     wl-clipboard
-    xclip
+    (makeDesktopItem {
+      name = "micro-terminal";
+      desktopName = "Micro Text Editor";
+      exec = "alacritty -e micro %F";
+      icon = "micro";
+      terminal = false;
+      mimeTypes = [ "text/markdown" "text/plain" ];
+      categories = [ "Utility" "TextEditor" ];
+    })
   ];
 
   home.sessionVariables = {
@@ -82,4 +90,3 @@
     color-link divider "#7F8C8D"
   '';
 }
-
