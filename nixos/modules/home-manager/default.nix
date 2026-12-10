@@ -4,6 +4,7 @@
   imports = [
     ./default-apps/default-apps.nix
     ./editors/micro.nix
+    ./hyprland
     ./launcher/rofi.nix
     ./notifications/dunst.nix
     ./scripts
