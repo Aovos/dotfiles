@@ -107,5 +107,14 @@
       center = true;
       size = "461 1000";
     }
+
+    # LibreOffice
+    {
+      name = "libreoffice-center";
+      "match:class" = "^(libreoffice-.*|Soffice)$";
+      float = true;
+      center = true;
+      size = "900 1000";
+    }
   ];
 }

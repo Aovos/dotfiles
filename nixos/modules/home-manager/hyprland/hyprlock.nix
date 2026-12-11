@@ -34,10 +34,10 @@ in
           inner_color = "rgba(181818ee)";
           font_color = "rgb(e0e0e0)";
           fade_on_empty = true;
-          placeholder_text = "<i>Passwort eingeben...</i>";
+          placeholder_text = "<i>Enter password...</i>";
           check_color = "rgba(555555aa)";
           fail_color = "rgba(cc4444aa)";
-          fail_text = "<i>Falsches Passwort</i>";
+          fail_text = "<i>Wrong password</i>";
           position = "0, -40";
           halign = "center";
           valign = "center";
@@ -45,7 +45,7 @@ in
       ];
 
       label = [
-        # Uhrzeit
+        # Time
         {
           monitor = "";
           text = "$TIME";
@@ -56,10 +56,10 @@ in
           halign = "center";
           valign = "center";
         }
-        # Datum
+        # Date
         {
           monitor = "";
-          text = "cmd[update:60000] date +\"%A, %d.%m.%Y\"";
+          text = "cmd[update:60000] LC_TIME=en_US.UTF-8 date +\"%A, %B %d, %Y\"";
           color = "rgba(a0a0a0cc)";
           font_size = 18;
           font_family = "Sans";
