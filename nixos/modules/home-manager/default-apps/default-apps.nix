@@ -60,6 +60,7 @@ in
 
       # 📝 Text & Code
       "text/plain" = editor;
+      "application/x-zerosize" = editor;
       "text/markdown" = editor;
       "application/json" = editor;
       "application/x-yaml" = editor;
