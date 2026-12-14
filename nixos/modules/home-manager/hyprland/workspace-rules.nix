@@ -15,11 +15,6 @@
       "match:class" = "thunderbird";
       workspace = "2 silent";
     }
-    {
-      name = "ws-2-webapp";
-      "match:class" = "chrome-faolnafnngnfdaknnbpnkhgohbobgegn-Default";
-      workspace = "2 silent";
-    }
 
     # Workspace 3: Chat
     {
@@ -40,13 +35,8 @@
 
     # Workspace 4: Files
     {
-      name = "ws-4-nemo";
-      "match:class" = "nemo";
-      workspace = "4 silent";
-    }
-    {
-      name = "ws-4-nautilus";
-      "match:class" = "org.gnome.Nautilus";
+      name = "ws-4-thunar";
+      "match:class" = "thunar";
       workspace = "4 silent";
     }
 

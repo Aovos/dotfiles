@@ -7,6 +7,7 @@
     # 🌐 Internet & Kommunikation
     firefox
     signal-desktop
+    discord
     teams-for-linux
     thunderbird
 
@@ -51,8 +52,6 @@
 
     # 📁 Dateimanagement
     file-roller
-    nautilus
-    nemo
 
     # 🎨 Themes & Styling
     gtk-layer-shell
