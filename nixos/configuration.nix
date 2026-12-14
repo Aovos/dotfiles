@@ -5,6 +5,7 @@
   # Imports
   ####################################################################
   imports = [
+    /etc/nixos/state-version.nix
     /etc/nixos/hardware-configuration.nix
 
     ./modules/desktop
@@ -16,9 +17,5 @@
     ./modules/virtualisation
   ];
 
-  ####################################################################
-  # Systemversion
-  ####################################################################
-  system.stateVersion = "26.11";
 }
 

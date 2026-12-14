@@ -1,8 +1,10 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 {
   home.packages = with pkgs; [
     wl-clipboard
+    fzf
+    nil # Nix Language Server
     (makeDesktopItem {
       name = "micro-terminal";
       desktopName = "Micro Text Editor";
@@ -24,11 +26,14 @@
     settings = {
       autoclose = true;
       autoindent = true;
-      basename = true;
+      basename = false;
       clipboard = "external";
-      colorscheme = "color";
+      colorscheme = "screenshot-ice";
       cursor_shape = "beam";
-      divchars = "|";
+      cursorline = false; # Kein Balken über die ganze Zeile!
+      diffgutter = true;  # Git-Linien links neben den Zeilennummern
+      divchars = "│";
+      eofnewline = true;
       ignorecase = true;
       matchbrace = true;
       mkparents = true;
@@ -36,57 +41,149 @@
       rmtrailingws = true;
       ruler = true;
       scrollbar = false;
+      scrollmargin = 5;
+      splitbottom = true;
+      splitright = true;
       statusline = true;
       syntax = true;
       tabbar = true;
       tabsize = 4;
       tabstospaces = true;
+
+      # Statusleiste mit gekürztem Pfad, damit rechts nichts abgeschnitten wird
+      statusformatl = "     $(init.relPath) $(modified)   $(status.branch)";
+      statusformatr = "$(init.ftIcon) $(opt:filetype)   $(init.scrollPos)   $(line):$(col) ";
     };
   };
 
-  # Eigene Tastenkürzel für Micro
+  # Lua-Erweiterung für gekürzten Pfad, Sprach-Icons & Scroll-Position
+  xdg.configFile."micro/init.lua".text = ''
+    local micro = import("micro")
+
+    function relPath(bp)
+        local path = bp.Buf.AbsPath
+        local home = os.getenv("HOME") or ""
+        -- Kürzt /home/user/Git/dotfiles/ oder /home/user/ weg, genau wie in nvim
+        path = path:gsub("^" .. home .. "/Git/dotfiles/", "")
+        path = path:gsub("^" .. home .. "/", "~/")
+        return path
+    end
+
+    function ftIcon(bp)
+        local ft = bp.Buf:FileType()
+        local icons = {
+            nix = "",
+            java = "",
+            python = "",
+            lua = "",
+            rust = "",
+            go = "",
+            c = "",
+            cpp = "",
+            csharp = "  ",
+            javascript = "",
+            typescript = "",
+            html = "",
+            css = "",
+            scss = "",
+            json = "",
+            yaml = "",
+            toml = "",
+            xml = "  ",
+            markdown = "",
+            sh = "",
+            bash = "",
+            zsh = "",
+            fish = "  ",
+            dockerfile = "",
+            sql = "",
+            php = "",
+            ruby = "",
+            kotlin = "",
+            swift = "",
+            dart = "",
+            vue = "",
+            svelte = ""
+        }
+        return icons[ft] or "  "
+    end
+
+    function scrollPos(bp)
+        local line = bp.Cursor.Y + 1
+        local total = bp.Buf:LinesNum()
+        if line == 1 then
+            return "Top"
+        elseif line >= total then
+            return "Bot"
+        else
+            return math.floor((line / total) * 100) .. "%%"
+        end
+    end
+  '';
+
+  # Automatische Plugin-Installation
+  home.activation.installMicroPlugins = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    PATH="${pkgs.git}/bin:${pkgs.fzf}/bin:$PATH"
+    ${pkgs.micro}/bin/micro -plugin install filemanager fzf lsp bounce
+  '';
+
+  # Shortcuts
   xdg.configFile."micro/bindings.json".text = builtins.toJSON {
-    "Alt-/" = "lua:comment.comment";
-    "Alt-Left" = "PreviousTab";
-    "Alt-Right" = "NextTab";
+    "Ctrl-f" = "Find";             # Textsuche im Dokument
+    "Ctrl-F" = "command:fzf";      # Fuzzy File Finder (Strg + Shift + F)
+    "Ctrl-e" = "command:tree";     # Dateibaum links umschalten
+    "Ctrl-Space" = "Autocomplete";
+    "Alt-d" = "command:definition";
+    "Alt-k" = "command:hover";
+
     "Alt-h" = "HSplit";
     "Alt-v" = "VSplit";
+    "Alt-Left" = "PreviousTab";
+    "Alt-Right" = "NextTab";
+    "Ctrl-w" = "Quit";
+
+    "Alt-/" = "lua:comment.comment";
+    "CtrlUnderscore" = "lua:comment.comment";
     "Ctrl-ShiftZ" = "Redo";
     "Ctrl-a" = "SelectAll";
     "Ctrl-c" = "Copy";
-    "Ctrl-f" = "Find";
     "Ctrl-s" = "Save";
     "Ctrl-v" = "Paste";
     "Ctrl-x" = "Cut";
     "Ctrl-z" = "Undo";
-    "CtrlUnderscore" = "lua:comment.comment";
   };
 
-  # Eigenes Farbschema
-  xdg.configFile."micro/colorschemes/color.micro".text = ''
-    color-link default "#BDC3C7,"
-    color-link comment "#6D6D6D"
-    color-link identifier "#00B5B5"
-    color-link constant "#FF7F32"
-    color-link statement "#FFB84D"
-    color-link symbol "#FFFFFF"
-    color-link preproc "#9C4DFF"
-    color-link type "#40E0D0"
-    color-link special "#FF66B2"
-    color-link underlined "#1E3A5F"
-    color-link error ",#FF3B30"
-    color-link todo ",#D4E157"
-    color-link statusline "#2C3E50,"
-    color-link tabbar "#34495E"
-    color-link line-number "#34495E"
-    color-link current-line-number "#BDC3C7"
-    color-link gutter-error ",#FF3B30"
-    color-link gutter-warning "#FFA500"
-    color-link diff-added "#27AE60"
-    color-link diff-modified "#F1C40F"
-    color-link diff-deleted "#C0392B"
-    color-link color-column "#2C3E50"
-    color-link ignore "#AAB7B8"
-    color-link divider "#7F8C8D"
+  # Farbschema exakt an deinen rechten Screenshot angepasst
+  xdg.configFile."micro/colorschemes/screenshot-ice.micro".text = ''
+    color-link default "#D8DEE9,"
+    color-link comment "#565F89"
+    color-link identifier "#C0CAF5"
+    color-link constant "#7AA2F7"
+    color-link statement "#7AA2F7"
+    color-link symbol "#8992A7"
+    color-link preproc "#7AA2F7"
+    color-link type "#89B4FA"
+    color-link special "#7DCFFF"
+    color-link underlined "#7DCFFF"
+    color-link error "bold #F7768E,"
+    color-link todo "bold #E0AF68,"
+    color-link statusline "#7AA2F7,"
+    color-link tabbar "#A9B1D6,"
+
+    # Ausgeblichene Zeilennummern + leuchtende aktive Zeilennummer
+    color-link line-number "#3B4261,"
+    color-link current-line-number "bold #7AA2F7,"
+
+    # Git-Markierungen: Grün (neu), Blau (geändert), Rot (entfernt) ohne Hintergrundblock
+    color-link diff-added "#9ECE6A,"
+    color-link diff-modified "#7AA2F7,"
+    color-link diff-deleted "#F7768E,"
+
+    color-link gutter-error "#F7768E,"
+    color-link gutter-warning "#E0AF68,"
+    color-link color-column ",#1E222A"
+    color-link ignore "#3B4261"
+    color-link divider "#292E42,"
+    color-link selection "#D8DEE9,#283457"
   '';
 }
