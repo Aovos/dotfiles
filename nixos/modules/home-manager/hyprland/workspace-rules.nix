@@ -43,7 +43,7 @@
     # Workspace 5: Audio
     {
       name = "ws-5-spotify";
-      "match:class" = "spotify";
+      "match:class" = "^(?i)spotify$";
       workspace = "5 silent";
     }
     {
